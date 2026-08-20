@@ -1,7 +1,9 @@
-# Manifest read by the FlyRank evaluator. Filled in incrementally as each part exists.
 name: usage-metering-billing-engine
-run:    # TODO: added once the server exists (Phase 2+)
+run: npm start
 seed: npm run seed
-test:   # TODO: added once tests exist
-base_url:   # TODO
-endpoints: []   # TODO: filled in as routes are built
+test: npm test
+base_url: http://localhost:3000
+endpoints:
+  - method: POST
+    path: /generate
+    description: dummy billable action, requires Idempotency-Key header, tenantId/type/quantity in body
