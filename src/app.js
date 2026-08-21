@@ -1,6 +1,7 @@
 import express from 'express';
 import generateRouter from './routes/generate.js';
 import billingRouter from './routes/billing.js';
+import usageRouter from './routes/usage.js';
 import stripeWebhookRouter from './webhooks/stripeWebhook.js';
 
 const app = express();
@@ -13,6 +14,7 @@ app.use(stripeWebhookRouter);
 app.use(express.json());
 app.use(generateRouter);
 app.use(billingRouter);
+app.use(usageRouter);
 
 app.get('/health', (req, res) => res.json({ ok: true }));
 

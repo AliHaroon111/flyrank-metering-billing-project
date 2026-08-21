@@ -6,7 +6,10 @@ base_url: http://localhost:3000
 endpoints:
   - method: POST
     path: /generate
-    description: dummy billable action, requires Idempotency-Key header, tenantId/type/quantity in body
+    description: dummy billable action, requires Idempotency-Key header, tenantId/type + quantity (api_call) or tokenBreakdown (ai_tokens) in body
+  - method: GET
+    path: /usage
+    description: usage/limit rollup + pinned cost calculation for a tenant, ?tenantId=...
   - method: POST
     path: /billing/checkout
     description: creates a Stripe test-mode Checkout session for the Pro plan

@@ -39,7 +39,7 @@ router.post('/webhooks/stripe', async (req, res) => {
         if (!session.customer || !session.subscription) {
           session = await stripe.checkout.sessions.retrieve(session.id);
         }
-        
+
         const tenantId = session.metadata?.tenantId || session.client_reference_id;
         const proPlan = await pool.query(`SELECT id FROM plans WHERE name = 'pro'`);
 

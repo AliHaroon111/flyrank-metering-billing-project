@@ -18,7 +18,29 @@ Paste one proof (test output, curl transcript, or log line) per box as it's comp
 ```
 
 ## Cost calculation
-- [ ] Pricing tests pinned and passing
+- [x] Pricing tests pinned and passing
+```
+  PASS tests/cost.test.js
+    ✓ api_call cost is quantity * apiCallCostPerUnit
+    ✓ ai_tokens cost applies cached-input pricing and bills reasoning at the output rate
+    ✓ total cost is the sum of api_call and ai_tokens cost
+
+  Live check (tenant already at api_call quota — correctly rejected):
+  {
+    "error": "Usage quota exceeded for api_call: 1000/1000 used this month, 10 requested"
+  }
+
+  GET /usage?tenantId=9e03dc68-744f-4cd1-a37e-1386b92a7c54
+  {
+    "api_call":  { "used": 1000, "limit": 1000 },
+    "ai_tokens": { "used": 1550, "limit": 100000 },
+    "cost":      { "api_call": 1, "ai_tokens": 0.0084, "total": 1.0084 }
+  }
+
+  Hand-check: 1000*0.001 = 1.00
+              1000*0.000003 + 200*0.00000075 + 300*0.000015 + 50*0.000015 = 0.0084
+              1.00 + 0.0084 = 1.0084 ✓
+```
 
 ## Stripe integration
 - [x] Checkout -> webhook -> plan flips Free -> Pro
