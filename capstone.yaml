@@ -7,3 +7,9 @@ endpoints:
   - method: POST
     path: /generate
     description: dummy billable action, requires Idempotency-Key header, tenantId/type/quantity in body
+  - method: POST
+    path: /billing/checkout
+    description: creates a Stripe test-mode Checkout session for the Pro plan
+  - method: POST
+    path: /webhooks/stripe
+    description: Stripe webhook receiver, signature-verified and deduped
